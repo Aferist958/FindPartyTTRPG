@@ -1,0 +1,6 @@
+@FindPartyTTRPG_HostAddress = http://localhost:5160
+
+GET {{FindPartyTTRPG_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
