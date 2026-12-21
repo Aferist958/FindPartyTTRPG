@@ -1,6 +1,7 @@
 using System.Text;
 using FindPartyTTRPG.Data;
 using FindPartyTTRPG.Data.Entities;
+using FindPartyTTRPG.Services.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -44,6 +45,9 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 
+
+builder.Services.AddScoped<AuthService, AuthService>();
+
 var app = builder.Build();
 
 app.UseHttpsRedirection();
@@ -54,9 +58,10 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-if (app.Environment.IsDevelopment())
+using (var scope = app.Services.CreateScope())
 {
-    
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
 }
 
 app.Run();
