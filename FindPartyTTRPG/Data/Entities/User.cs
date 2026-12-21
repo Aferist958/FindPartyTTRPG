@@ -12,5 +12,5 @@ public class User : IdentityUser<Guid>
     
     public List<User> Friends { get; set; } = [];
     
-    
+    public List<RefreshToken> RefreshTokens { get; set; } = [];
 }

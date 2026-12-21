@@ -17,5 +17,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasMany(u => u.Friends)
             .WithMany()
             .UsingEntity(join => join.ToTable("UserFriends"));
+        
     }
 }
