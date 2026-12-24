@@ -36,7 +36,6 @@ public class TagsController(AppDbContext db) : ControllerBase
         var tag = new Tag()
         {
             Name = model.Name,
-            Users = model.Users
         };
         await _db.Tags.AddAsync(tag);
         await  _db.SaveChangesAsync();
@@ -53,7 +52,6 @@ public class TagsController(AppDbContext db) : ControllerBase
         if (tag == null)
             return NotFound("Tag not found");
         tag.Name = model.Name;
-        tag.Users = model.Users;
         await _db.SaveChangesAsync();
         return NoContent();
     }
