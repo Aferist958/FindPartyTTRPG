@@ -29,7 +29,7 @@ public class TagsController(AppDbContext db) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] TagDTO model)
+    public async Task<IActionResult> Create([FromBody] TagDto model)
     {
         if (model.Name.Length == 0)
             return BadRequest("Name is required");
@@ -43,7 +43,7 @@ public class TagsController(AppDbContext db) : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    public async Task<IActionResult> Update(Guid Id, [FromBody] TagDTO model)
+    public async Task<IActionResult> Update(Guid Id, [FromBody] TagDto model)
     {
         if (model.Name.Length == 0)
             return BadRequest("Name is required");

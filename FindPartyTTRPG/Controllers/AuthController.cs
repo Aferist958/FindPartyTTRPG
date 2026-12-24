@@ -24,7 +24,7 @@ public class AuthController(UserManager<User> userManager, IConfiguration config
     private readonly AppDbContext _db = dbContext;
     
     [HttpPost("register")]
-    public async Task<IActionResult> Register(RegisterDTO model)
+    public async Task<IActionResult> Register(RegisterDto model)
     {
         var user = new User { UserName = model.UserName, Email = model.Email };
         var result = await _userManager.CreateAsync(user, model.Password);
@@ -36,7 +36,7 @@ public class AuthController(UserManager<User> userManager, IConfiguration config
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login(LoginDTO model)
+    public async Task<IActionResult> Login(LoginDto model)
     {
         var user = await _userManager.FindByEmailAsync(model.Email);
         if (user == null || !await _userManager.CheckPasswordAsync(user, model.Password))
@@ -63,7 +63,7 @@ public class AuthController(UserManager<User> userManager, IConfiguration config
     }
 
     [HttpPost("refresh")]
-    public async Task<IActionResult> Refresh(RefreshDTO request)
+    public async Task<IActionResult> Refresh(RefreshDto request)
     {
         var hash = AuthService.Hash(request.RawToken);
         var stored = await _db.RefreshTokens
